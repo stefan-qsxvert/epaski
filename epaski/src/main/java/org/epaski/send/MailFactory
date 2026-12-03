@@ -1,0 +1,44 @@
+
+//Nowy, nie używany w kodzie
+
+package org.manester.app;
+
+import java.util.Properties;
+
+import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
+import jakarta.mail.Session;
+import jakarta.mail.Transport;
+import jakarta.mail.internet.AddressException;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
+
+public class MailFactory {
+	
+	public void createMail() throws AddressException, MessagingException {
+
+		
+		Properties props = new Properties();
+		props.put("mail.debug", "true");
+		props.put("mail.smtp.host", "smtp-relay.brevo.com");
+		props.put("mail.smtp.port", "587");
+		props.put("mail.smtp.auth", "true");
+		props.put("mail.smtp.starttls.enable", "true");
+		
+		//465 z mail.smtp.ssl.enable		
+		
+		Session session = Session.getInstance(props);
+		
+		MimeMessage msg = new MimeMessage(session);
+		msg.setFrom(new InternetAddress("info@manester.org"));
+		msg.setRecipients(Message.RecipientType.TO, "no-reply@manester.org");
+
+        msg.setText("Hello, world!\n");
+		
+		Transport.send(msg, "af6dfc001@smtp-brevo.com", "");
+		
+		System.out.println("Wysłano wiadomość");
+		
+	}
+
+}
