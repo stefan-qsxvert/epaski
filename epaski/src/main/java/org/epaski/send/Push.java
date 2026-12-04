@@ -22,7 +22,7 @@ public class Push{
 	}
 	public Push(Gui gui){
 		this.gui = gui;
-	}
+	}.
 
 	public void sendMail() {
 		Ext ext = new Ext();
